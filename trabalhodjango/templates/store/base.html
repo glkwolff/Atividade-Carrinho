@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Minha Loja</title>
+    <style>
+        body { font-family: sans-serif; }
+        nav a { margin-right: 15px; }
+        .container { width: 80%; margin: auto; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'product_list' %}">Produtos</a>
+        <a href="{% url 'cart_detail' %}">Carrinho</a>
+    </nav>
+    <hr>
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>

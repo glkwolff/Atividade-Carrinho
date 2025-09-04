@@ -1,0 +1,42 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+    <h1>Seu Carrinho</h1>
+
+    {% if not detailed_cart %}
+        <p>Seu carrinho está vazio.</p>
+    {% else %}
+        <table border="1" style="width:100%; text-align: left;">
+            <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Quantidade</th>
+                    <th>Preço Unitário</th>
+                    <th>Subtotal</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in detailed_cart %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>R$ {{ item.product.price }}</td>
+                        <td>R$ {{ item.subtotal }}</td>
+                        <td>
+                            <form action="{% url 'remove_from_cart' item.product.id %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit">Remover</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h3>Total: R$ {{ total_price }}</h3>
+    {% endif %}
+
+    <br>
+    <a href="{% url 'product_list' %}">Continuar comprando</a>
+{% endblock %}

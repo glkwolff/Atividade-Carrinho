@@ -1,0 +1,18 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+    <h1>{{ product.name }}</h1>
+    <p>{{ product.description }}</p>
+    <p><strong>Preço:</strong> R$ {{ product.price }}</p>
+    <p><strong>Em estoque:</strong> {{ product.stock }}</p>
+
+    <form action="{% url 'add_to_cart' product.id %}" method="post">
+        {% csrf_token %}
+        <label for="quantity">Quantidade:</label>
+        <input type="number" name="quantity" id="quantity" value="1" min="1" max="{{ product.stock }}">
+        <button type="submit">Adicionar ao Carrinho</button>
+    </form>
+
+    <br>
+    <a href="{% url 'product_list' %}">Voltar para a lista de produtos</a>
+{% endblock %}
